@@ -1,10 +1,13 @@
 import "./Input.css"
-const Input = () => {
+
+const Input = ({placeholder, type, required}) => {
+  const placeholderModificado = `${placeholder}...`
   return (
     <div className='inputs'>
       <label htmlFor=""></label>
-      <input type="text"
-      placeholder="Escribe tu nombre"
+      <input type={type || "text"}
+      placeholder={placeholderModificado}
+      required={required}
       />
     </div>
   )
