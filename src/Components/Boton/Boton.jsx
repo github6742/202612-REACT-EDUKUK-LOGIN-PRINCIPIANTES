@@ -1,8 +1,10 @@
 import"./Boton.css"
 
-const Boton = () => {
+const Boton = ({type = "button", children}) => {
   return (
-    <button className="boton">Registrar</button>
+    <button className="boton" type = {type}>
+        {children}
+    </button>
   )
 }
 

@@ -3,9 +3,13 @@ import Boton from "../Boton/Boton"
 import "./Form.css"
 
 const Form = () => {
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log("El boton de registro fue clickeado")
+  }
   return (
     <section className="register">
-        <form>
+        <form onSubmit={handleSubmit}>
             <h3>Registro</h3>
             <Input
             placeholder="Escribe tu nombre"
@@ -23,7 +27,7 @@ const Form = () => {
             placeholder="Confirma tu contraseña"
             type="password"
             required/>
-            <Boton/>
+            <Boton type="submit">Registrar</Boton>
         </form>
     </section>
   )
