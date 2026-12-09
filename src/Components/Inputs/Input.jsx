@@ -1,6 +1,6 @@
 import "./Input.css"
 
-const Input = ({placeholder, type, required}) => {
+const Input = ({placeholder, type, required, name, onChange}) => {
   const placeholderModificado = `${placeholder}...`
   return (
     <div className='inputs'>
@@ -8,6 +8,8 @@ const Input = ({placeholder, type, required}) => {
       <input type={type || "text"}
       placeholder={placeholderModificado}
       required={required}
+      name={name}
+      onChange={onChange}
       />
     </div>
   )
