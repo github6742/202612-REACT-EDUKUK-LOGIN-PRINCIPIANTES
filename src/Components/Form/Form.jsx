@@ -2,6 +2,7 @@ import { useState } from "react"
 import Boton from "../Boton/Boton";
 import Input from "../Inputs/Input";
 import "./Form.css";
+import { useNavigate } from "react-router-dom";
  
 const Form = () => {
   const [formData, setFormData] = useState({
@@ -10,6 +11,7 @@ const Form = () => {
     contraseña: "",
     confirmarContraseña: ""
   });
+  const navigate =useNavigate()
   const [error,setError] = useState("")
   const handleChange = (e) => {
     const {name, value} = e.target;
@@ -25,8 +27,12 @@ const Form = () => {
       return;
     }
     setError("")
+    localStorage.setItem("usuario",JSON.stringify({
+      correo: formData.correo,
+      contraseña: formData.contraseña
+    }))
     alert("Registro exitoso")
-    console.log("Datos del formulario: ", formData);
+    navigate("/login")
   };
   return (
     <section className="register">
