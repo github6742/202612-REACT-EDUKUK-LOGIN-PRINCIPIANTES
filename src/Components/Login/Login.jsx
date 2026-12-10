@@ -1,26 +1,47 @@
 import React from 'react'
+import { useState } from "react"
 import Input from '../Inputs/Input'
 import Boton from '../Boton/Boton'
 
 const Login = () => {
+  const [formData, setFormData] = useState({
+    correo: "",
+    contraseña: ""
+  });
+  const [error,setError] = useState("")
+  const handleChange = (e) => {
+    const {name, value} = e.target;
+    setFormData({
+      ...formData,
+      [name]: value
+    })
+  }
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setError("")
+    alert("Inicio de sesion exitosa")
+    console.log("Datos del formulario: ", formData);
+  };
   return (
     
         <section className="register">
-          <form >
+          <form onSubmit={handleSubmit}>
             <h3>Inicio de Sesion</h3>
             <Input
               placeholder="Escribe tu correo"
               type="email"
               required
               name="correo"
+              onChange={handleChange}
             />
             <Input
               placeholder="Escribe tu contraseña"
               type="password"
               required
               name="contraseña"
+              onChange={handleChange}
             />
-            
+        {error && <p className="error-message">{error}</p>}
             <Boton type="submit">Iniciar Session</Boton>
           </form>
         </section>
