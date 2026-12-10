@@ -2,6 +2,7 @@ import React from 'react'
 import { useState } from "react"
 import Input from '../Inputs/Input'
 import Boton from '../Boton/Boton'
+import { useNavigate } from 'react-router-dom'
 
 const Login = () => {
   const [formData, setFormData] = useState({
@@ -9,6 +10,7 @@ const Login = () => {
     contraseña: ""
   });
   const [error,setError] = useState("")
+  const navigate = useNavigate()
   const handleChange = (e) => {
     const {name, value} = e.target;
     setFormData({
@@ -31,7 +33,7 @@ const Login = () => {
     }
     setError("")
     alert("Inicio de sesion exitosa")
-    console.log("Datos del formulario: ", formData);
+    navigate("/welcome", {state: {correo: formData.correo}})
   };
   return (
     
