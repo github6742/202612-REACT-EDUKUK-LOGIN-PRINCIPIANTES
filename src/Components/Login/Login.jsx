@@ -18,6 +18,17 @@ const Login = () => {
   }
   const handleSubmit = (e) => {
     e.preventDefault();
+    const usuarioRegistrado = JSON.parse(localStorage.getItem("usuario"))
+
+    if(!usuarioRegistrado){
+      setError("No hay ningun usuario registrado")
+      return
+    }
+
+    if (formData.correo !== usuarioRegistrado.correo || formData.contraseña !== usuarioRegistrado.contraseña) {
+      setError("Correo o contraseña Incorrectos")
+      return
+    }
     setError("")
     alert("Inicio de sesion exitosa")
     console.log("Datos del formulario: ", formData);
