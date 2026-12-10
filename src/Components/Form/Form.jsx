@@ -10,6 +10,7 @@ const Form = () => {
     contraseña: "",
     confirmarContraseña: ""
   });
+  const [error,setError] = useState("")
   const handleChange = (e) => {
     const {name, value} = e.target;
     setFormData({
@@ -19,6 +20,12 @@ const Form = () => {
   }
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (formData.contraseña !== formData.confirmarContraseña) {
+      setError("Las contraseñas no coinciden, por favor verifica")
+      return;
+    }
+    setError("")
+    alert("Registro exitoso")
     console.log("Datos del formulario: ", formData);
   };
   return (
@@ -53,6 +60,7 @@ const Form = () => {
           name="confirmarContraseña"
           onChange={handleChange}
         />
+        {error && <p className="error-message">{error}</p>}
         <Boton type="submit">Registrar</Boton>
       </form>
     </section>
