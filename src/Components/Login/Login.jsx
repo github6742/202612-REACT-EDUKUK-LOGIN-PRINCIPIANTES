@@ -2,7 +2,7 @@ import React from 'react'
 import { useState } from "react"
 import Input from '../Inputs/Input'
 import Boton from '../Boton/Boton'
-import { useNavigate } from 'react-router-dom'
+import {Link, useNavigate } from 'react-router-dom'
 
 const Login = () => {
   const [formData, setFormData] = useState({
@@ -56,6 +56,7 @@ const Login = () => {
             />
         {error && <p className="error-message">{error}</p>}
             <Boton type="submit">Iniciar Session</Boton>
+            <p>No tienes cuenta? <Link to="/">Registrarse</Link></p>
           </form>
         </section>
   )
